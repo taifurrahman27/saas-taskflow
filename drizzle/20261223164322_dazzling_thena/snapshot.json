@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "334d9e75-237e-443b-9e81-b9ac4e85cfd9",
+  "prevIds": [
+    "caedfe6a-80c3-4029-bc67-d2650e2fbfc2"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "phone"
+      ],
+      "writes": [
+        "s|colprop|public.users.phone.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.users.phone"
+      ],
+      "sqlHash": "6c971ab0584672a6"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"users\",\"phone\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}
