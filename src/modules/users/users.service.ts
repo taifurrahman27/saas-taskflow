@@ -1,4 +1,4 @@
-import { NewUser } from "../../db/schema/users";
+import type { NewUser } from "../../db/schema/users";
 import * as usersRepository from "./users.repository";
 
 export const getAllUsers = () => {
