@@ -61,7 +61,7 @@ export const updateUser = async (req: Request, res: Response) => {
 
 export const deleteUser = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
-  const user = await usersService.updateUser(id, req.body);
+  const user = await usersService.deleteUser(id);
 
   if (!user) {
     res.status(403).json({
