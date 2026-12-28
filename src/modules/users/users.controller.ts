@@ -1,5 +1,7 @@
 import type { Request, Response } from "express";
 import * as usersService from "./users.service";
+import { sendResponse } from "../../utilities/sendResponse";
+import { success } from "zod";
 
 export const createUser = async (req: Request, res: Response) => {
   const result = await usersService.createUser(req.body);
@@ -28,11 +30,16 @@ export const getUserById = async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   const user = await usersService.getUserById(id);
   if (!user) {
-    res.status(404).json({ success: false, message: "User not found" });
+    sendResponse(res, {
+      statusCode: 404,
+      success: false,
+      message: "User not found",
+    });
     return;
   }
 
-  res.status(200).json({
+  sendResponse(res, {
+    statusCode: 200,
     success: true,
     message: "User retrieved successfully",
     data: user,
